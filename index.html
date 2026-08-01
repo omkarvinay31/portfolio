@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Omkara Vinay Mavuri — AI/ML Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0A0F1C;
+    --panel: #111A2E;
+    --panel-2: #16213A;
+    --text: #E8EDF9;
+    --muted: #8C97B8;
+    --accent: #5EEAD4;
+    --accent-2: #F5A623;
+    --border: rgba(255,255,255,0.09);
+    --border-strong: rgba(255,255,255,0.16);
+    --radius: 10px;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(ellipse 900px 500px at 15% -10%, rgba(94,234,212,0.08), transparent),
+      radial-gradient(ellipse 700px 500px at 100% 10%, rgba(245,166,35,0.06), transparent);
+  }
+
+  a{ color:inherit; text-decoration:none; }
+
+  ::selection{ background: var(--accent); color: #08120F; }
+
+  .mono{ font-family:'JetBrains Mono', monospace; }
+
+  .wrap{
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(10,15,28,0.75);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner{
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 16px 32px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .nav-brand{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+  }
+  .nav-brand span{ color: var(--muted); }
+  .nav-links{
+    display:flex;
+    gap: 28px;
+    font-size: 13px;
+    font-family:'JetBrains Mono', monospace;
+  }
+  .nav-links a{
+    color: var(--muted);
+    transition: color 0.2s ease;
+    position: relative;
+  }
+  .nav-links a:hover, .nav-links a:focus-visible{ color: var(--text); }
+  .nav-links a:focus-visible{ outline: 1px solid var(--accent); outline-offset: 4px; }
+
+  @media (max-width: 640px){
+    .nav-links{ display:none; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding: 88px 0 64px;
+    border-bottom: 1px solid var(--border);
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap: 8px;
+    font-family:'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    border: 1px solid rgba(94,234,212,0.3);
+    background: rgba(94,234,212,0.06);
+    padding: 6px 12px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+  }
+  .eyebrow .dot{
+    width:6px; height:6px; border-radius:50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{ opacity:1; }
+    50%{ opacity:0.35; }
+  }
+
+  h1.name{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    line-height: 1.03;
+    letter-spacing: -0.02em;
+    max-width: 820px;
+  }
+  h1.name .accent{ color: var(--accent); }
+
+  .role{
+    font-family:'Space Grotesk', sans-serif;
+    font-size: clamp(1.05rem, 2.4vw, 1.35rem);
+    color: var(--muted);
+    margin-top: 18px;
+    max-width: 620px;
+    font-weight: 500;
+  }
+
+  .hero-grid{
+    display:grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 40px;
+    margin-top: 48px;
+    align-items: start;
+  }
+  @media (max-width: 820px){
+    .hero-grid{ grid-template-columns: 1fr; }
+  }
+
+  .cta-row{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+  .btn{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 13px;
+    padding: 11px 18px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    display:inline-flex;
+    align-items:center;
+    gap: 8px;
+    transition: all 0.2s ease;
+  }
+  .btn:hover, .btn:focus-visible{
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-1px);
+  }
+  .btn:focus-visible{ outline: 1px solid var(--accent); outline-offset: 2px; }
+  .btn.primary{
+    background: var(--accent);
+    color: #08120F;
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+  .btn.primary:hover, .btn.primary:focus-visible{
+    color: #08120F;
+    background: #7ff2df;
+  }
+
+  /* terminal */
+  .terminal{
+    background: var(--panel);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 20px 60px -20px rgba(0,0,0,0.6);
+  }
+  .terminal-bar{
+    display:flex;
+    align-items:center;
+    gap: 7px;
+    padding: 11px 14px;
+    background: var(--panel-2);
+    border-bottom: 1px solid var(--border);
+  }
+  .terminal-bar span{
+    width: 10px; height: 10px; border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+  }
+  .terminal-title{
+    margin-left: 6px;
+    font-family:'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .terminal-body{
+    padding: 20px 18px;
+    font-family:'JetBrains Mono', monospace;
+    font-size: 13px;
+    min-height: 220px;
+  }
+  .terminal-body .line{ margin-bottom: 8px; color: var(--muted); opacity:0; }
+  .terminal-body .line .k{ color: var(--accent); }
+  .terminal-body .line .v{ color: var(--text); }
+  .terminal-body .line .amber{ color: var(--accent-2); }
+  .cursor{
+    display:inline-block;
+    width: 7px; height: 14px;
+    background: var(--accent);
+    vertical-align: text-bottom;
+    animation: blink 1s step-end infinite;
+  }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{ padding: 76px 0; border-bottom: 1px solid var(--border); }
+  section:last-of-type{ border-bottom: none; }
+
+  .section-head{
+    display:flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 40px;
+  }
+  .section-num{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--accent-2);
+  }
+  h2.section-title{
+    font-family:'Space Grotesk', sans-serif;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .reveal{
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.in{ opacity: 1; transform: translateY(0); }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 48px;
+  }
+  @media (max-width: 760px){ .about-grid{ grid-template-columns: 1fr; } }
+  .about-text{
+    font-size: 1.02rem;
+    color: #C9D2EA;
+    max-width: 60ch;
+  }
+  .meta-panel{
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+  .meta-row{
+    display:flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .meta-row:last-child{ border-bottom: none; }
+  .meta-label{
+    font-family:'JetBrains Mono', monospace;
+    color: var(--muted);
+  }
+  .meta-value{ color: var(--text); text-align:right; }
+
+  /* ---------- EDUCATION / EPOCHS ---------- */
+  .epoch-list{ position: relative; }
+  .epoch-list::before{
+    content:'';
+    position: absolute;
+    left: 13px;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: linear-gradient(var(--accent), var(--border) 90%);
+  }
+  .epoch{
+    position: relative;
+    padding-left: 44px;
+    margin-bottom: 34px;
+  }
+  .epoch:last-child{ margin-bottom: 0; }
+  .epoch::before{
+    content:'';
+    position: absolute;
+    left: 6px;
+    top: 5px;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--accent);
+  }
+  .epoch.current::before{
+    background: var(--accent);
+    box-shadow: 0 0 0 4px rgba(94,234,212,0.15);
+  }
+  .epoch-tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+  }
+  .epoch-tag.live{ color: var(--accent-2); }
+  .epoch h3{
+    font-family:'Space Grotesk', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin: 6px 0 4px;
+  }
+  .epoch .years{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skill-panels{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  @media (max-width: 760px){ .skill-panels{ grid-template-columns: 1fr; } }
+  .skill-panel{
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+  .skill-panel h3{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--accent-2);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 16px;
+  }
+  .chip-list{ display:flex; flex-wrap:wrap; gap: 8px; }
+  .chip{
+    font-size: 13px;
+    padding: 7px 12px;
+    border-radius: 6px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    color: #D6DDF2;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+  .skill-panel:hover .chip{ }
+  .chip:hover{ border-color: var(--accent); color: var(--accent); }
+
+  /* ---------- PROJECTS ---------- */
+  .project-grid{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  @media (max-width: 700px){ .project-grid{ grid-template-columns: 1fr; } }
+  .project-card{
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .project-card:hover{
+    transform: translateY(-3px);
+    border-color: rgba(94,234,212,0.35);
+    box-shadow: 0 16px 40px -20px rgba(94,234,212,0.25);
+  }
+  .project-path{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .project-path .sep{ color: var(--accent); }
+  .project-card h3{
+    font-family:'Space Grotesk', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .project-card p{
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  /* ---------- CERTS ---------- */
+  .cert-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+  .cert-badge{
+    display:flex;
+    align-items:center;
+    gap: 12px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    font-size: 13.5px;
+    transition: border-color 0.2s ease;
+  }
+  .cert-badge:hover{ border-color: var(--accent-2); }
+  .cert-icon{
+    width: 30px; height: 30px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    background: rgba(245,166,35,0.12);
+    color: var(--accent-2);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  /* ---------- INTERESTS / STRENGTHS ---------- */
+  .two-col{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 700px){ .two-col{ grid-template-columns: 1fr; } }
+  .tag-cloud{ display:flex; flex-wrap:wrap; gap: 10px; }
+  .tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    padding: 8px 13px;
+    border-radius: 100px;
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+  }
+  .tag.a{ border-color: rgba(94,234,212,0.4); color: var(--accent); }
+  .tag.b{ border-color: rgba(245,166,35,0.4); color: var(--accent-2); }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding: 56px 0 40px;
+  }
+  .footer-grid{
+    display:flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .footer-title{
+    font-family:'Space Grotesk', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .footer-sub{ color: var(--muted); font-size: 14px; }
+  .footer-links{ display:flex; gap: 16px; }
+  .footer-links a{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 9px 14px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+  }
+  .footer-links a:hover, .footer-links a:focus-visible{
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  .footer-links a:focus-visible{ outline: 1px solid var(--accent); outline-offset: 2px; }
+  .copyright{
+    margin-top: 40px;
+    font-family:'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: #5A6483;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+    .reveal{ opacity: 1; transform: none; }
+    .terminal-body .line{ opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">omkara<span>.mavuri</span></div>
+    <nav class="nav-links">
+      <a href="#about">about</a>
+      <a href="#education">education</a>
+      <a href="#skills">skills</a>
+      <a href="#projects">projects</a>
+      <a href="#certifications">certs</a>
+      <a href="#contact">contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero" style="border-bottom:none;">
+    <div class="eyebrow"><span class="dot"></span>MODEL_CARD // STATUS: IN_TRAINING</div>
+    <h1 class="name">Omkara Vinay <span class="accent">Mavuri</span></h1>
+    <p class="role">B.Sc. Artificial Intelligence student, learning to build practical AI and data tools — one project, one epoch at a time.</p>
+
+    <div class="hero-grid">
+      <div>
+        <p class="about-text" style="max-width:56ch;">Aspiring AI practitioner with a strong interest in Python, machine learning, data analytics, and Power BI. I like turning half-formed ideas into working prototypes, and I'm most comfortable in the space between logic and curiosity.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="mailto:omkarvinay833@gmail.com">Email me →</a>
+          <a class="btn" href="https://github.com/omkarvinay31" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/omkara-vinay-mavuri-9b988b384" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+
+      <div class="terminal" role="img" aria-label="Terminal animation introducing Omkara as an AI student in training">
+        <div class="terminal-bar">
+          <span></span><span></span><span></span>
+          <span class="terminal-title">whoami.log</span>
+        </div>
+        <div class="terminal-body" id="termBody"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-head">
+      <span class="section-num mono">01</span>
+      <h2 class="section-title reveal">Objective</h2>
+    </div>
+    <div class="about-grid">
+      <p class="about-text reveal">
+        I'm pursuing a B.Sc. in Artificial Intelligence and building my skills across Python programming, machine learning fundamentals, data analytics, and Power BI. I care about solving real-world problems with practical AI — not just studying the theory, but shipping small projects that work. Every project below is a step in that direction, and I'm actively looking for opportunities to learn from people further along the path.
+      </p>
+      <div class="meta-panel reveal">
+        <div class="meta-row"><span class="meta-label">status</span><span class="meta-value">actively learning</span></div>
+        <div class="meta-row"><span class="meta-label">focus</span><span class="meta-value">AI · ML · Data Analytics</span></div>
+        <div class="meta-row"><span class="meta-label">degree</span><span class="meta-value">B.Sc. AI, 2025–2028</span></div>
+        <div class="meta-row"><span class="meta-label">languages</span><span class="meta-value">English, Telugu</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="section-head">
+      <span class="section-num mono">02</span>
+      <h2 class="section-title reveal">Education — Training Epochs</h2>
+    </div>
+    <div class="epoch-list">
+      <div class="epoch reveal">
+        <span class="epoch-tag">EPOCH 00 · COMPLETE</span>
+        <h3>Secondary School Certificate (SSC)</h3>
+        <span class="years">Completed 2023</span>
+      </div>
+      <div class="epoch reveal">
+        <span class="epoch-tag">EPOCH 01 · COMPLETE</span>
+        <h3>Intermediate — MPC</h3>
+        <span class="years">2023 – 2025</span>
+      </div>
+      <div class="epoch current reveal">
+        <span class="epoch-tag live">EPOCH 02 · IN PROGRESS</span>
+        <h3>B.Sc. Artificial Intelligence</h3>
+        <span class="years">2025 – 2028</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-head">
+      <span class="section-num mono">03</span>
+      <h2 class="section-title reveal">Capabilities</h2>
+    </div>
+    <div class="skill-panels">
+      <div class="skill-panel reveal">
+        <h3>Core Focus</h3>
+        <div class="chip-list">
+          <span class="chip">Python Programming</span>
+          <span class="chip">Artificial Intelligence</span>
+          <span class="chip">Machine Learning (Basics)</span>
+          <span class="chip">Data Analytics</span>
+          <span class="chip">Power BI</span>
+        </div>
+      </div>
+      <div class="skill-panel reveal">
+        <h3>Tools &amp; Foundations</h3>
+        <div class="chip-list">
+          <span class="chip">HTML &amp; CSS</span>
+          <span class="chip">Prompt Engineering</span>
+          <span class="chip">Microsoft Office</span>
+        </div>
+      </div>
+      <div class="skill-panel reveal">
+        <h3>Human Skills</h3>
+        <div class="chip-list">
+          <span class="chip">Problem Solving</span>
+          <span class="chip">Logical Thinking</span>
+          <span class="chip">Teamwork &amp; Communication</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-head">
+      <span class="section-num mono">04</span>
+      <h2 class="section-title reveal">Academic Projects</h2>
+    </div>
+    <div class="project-grid">
+      <div class="project-card reveal">
+        <div class="project-path">project<span class="sep">/</span>ai-career-prediction</div>
+        <h3>AI Career Prediction System</h3>
+        <p>An AI-based system exploring how a person's interests and strengths can be mapped to suitable career paths.</p>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-path">project<span class="sep">/</span>edumentor-ai</div>
+        <h3>EduMentorAI — AI Learning Assistant</h3>
+        <p>A concept for an AI-powered learning companion designed to guide students through study material.</p>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-path">project<span class="sep">/</span>student-performance</div>
+        <h3>Student Performance Prediction</h3>
+        <p>A data analytics project examining patterns in academic data to predict student performance trends.</p>
+      </div>
+      <div class="project-card reveal">
+        <div class="project-path">project<span class="sep">/</span>digit-recognition</div>
+        <h3>Handwritten Digit Recognition</h3>
+        <p>A classic machine learning project focused on recognizing handwritten digits from image data.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications">
+    <div class="section-head">
+      <span class="section-num mono">05</span>
+      <h2 class="section-title reveal">Certifications</h2>
+    </div>
+    <div class="cert-grid">
+      <div class="cert-badge reveal"><span class="cert-icon">Py</span>Cisco Python Essentials 1</div>
+      <div class="cert-badge reveal"><span class="cert-icon">Py</span>Cisco Python Essentials 2</div>
+      <div class="cert-badge reveal"><span class="cert-icon">10x</span>BE10X Workshop Certificate</div>
+      <div class="cert-badge reveal"><span class="cert-icon">MP</span>Pearson MePro Certificate</div>
+      <div class="cert-badge reveal"><span class="cert-icon">BI</span>Power BI Certificate</div>
+    </div>
+  </section>
+
+  <!-- INTERESTS / STRENGTHS -->
+  <section id="interests">
+    <div class="section-head">
+      <span class="section-num mono">06</span>
+      <h2 class="section-title reveal">Interests &amp; Strengths</h2>
+    </div>
+    <div class="two-col">
+      <div class="reveal">
+        <h3 class="mono" style="font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:14px;">Areas of Interest</h3>
+        <div class="tag-cloud">
+          <span class="tag a">Artificial Intelligence</span>
+          <span class="tag a">Machine Learning</span>
+          <span class="tag a">Data Science</span>
+          <span class="tag a">Software Development</span>
+        </div>
+      </div>
+      <div class="reveal">
+        <h3 class="mono" style="font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:14px;">Personal Strengths</h3>
+        <div class="tag-cloud">
+          <span class="tag b">Quick Learner</span>
+          <span class="tag b">Logical Thinking</span>
+          <span class="tag b">Problem Solving</span>
+          <span class="tag b">Self-Motivated</span>
+          <span class="tag b">Open to New Tech</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-title">Let's build something.</div>
+        <div class="footer-sub">Open to internships, collaborations, and good conversations about AI.</div>
+      </div>
+      <div class="footer-links">
+        <a href="mailto:omkarvinay833@gmail.com">omkarvinay833@gmail.com</a>
+        <a href="https://github.com/omkarvinay31" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/omkara-vinay-mavuri-9b988b384" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+    <div class="copyright">© 2026 Omkara Vinay Mavuri. Built with curiosity.</div>
+  </div>
+</footer>
+
+<script>
+  // Terminal typing sequence
+  const lines = [
+    { html: '<span class="k">&gt;</span> loading profile<span class="amber">...</span>' },
+    { html: '<span class="k">name:</span> <span class="v">Omkara Vinay Mavuri</span>' },
+    { html: '<span class="k">program:</span> <span class="v">B.Sc. Artificial Intelligence</span>' },
+    { html: '<span class="k">status:</span> <span class="v">model_training (epoch 3 / ∞)</span>' },
+    { html: '<span class="k">objective:</span> <span class="v">build_useful_ai_things()</span>' },
+    { html: '<span class="k">loss:</span> <span class="v">decreasing, one project at a time</span>' },
+  ];
+
+  const termBody = document.getElementById('termBody');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function typeLine(el, html, cb){
+    // Build a plain-text version to type, then swap in the styled html at the end
+    const temp = document.createElement('div');
+    temp.innerHTML = html;
+    const plain = temp.textContent;
+    let i = 0;
+    el.style.opacity = 1;
+    const iv = setInterval(() => {
+      el.textContent = plain.slice(0, i);
+      i++;
+      if(i > plain.length){
+        clearInterval(iv);
+        el.innerHTML = html;
+        cb && cb();
+      }
+    }, 18);
+  }
+
+  function runTerminal(){
+    let idx = 0;
+    function next(){
+      if(idx >= lines.length) {
+        const cursor = document.createElement('span');
+        cursor.className = 'cursor';
+        termBody.appendChild(cursor);
+        return;
+      }
+      const line = document.createElement('div');
+      line.className = 'line';
+      termBody.appendChild(line);
+      typeLine(line, lines[idx].html, () => {
+        idx++;
+        setTimeout(next, 220);
+      });
+    }
+    next();
+  }
+
+  if(reduceMotion){
+    termBody.innerHTML = lines.map(l => `<div class="line" style="opacity:1">${l.html}</div>`).join('');
+  } else {
+    runTerminal();
+  }
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window && !reduceMotion){
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('in'));
+  }
+</script>
+
+</body>
+</html>
